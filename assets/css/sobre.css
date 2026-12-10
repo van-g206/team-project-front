@@ -157,6 +157,28 @@
     margin-top: 14px;
 }
 
+/* Lista de diferenciais: fica ao lado do título, um item por linha */
+
+.lista-diferenciais {
+    margin-top: 14px;
+    padding-left: 18px;
+}
+
+.lista-diferenciais li {
+    color: var(--texto-suave);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.lista-diferenciais li:last-child {
+    margin-bottom: 0;
+}
+
+.lista-diferenciais li::marker {
+    color: var(--verde-claro);
+}
+
 /* ==========================================================================
    LAYOUT PRINCIPAL DE CONTATO: GRID RESPONSIVO
    ========================================================================== */
@@ -320,6 +342,23 @@
     background-color: var(--verde);
     color: var(--fundo-escuro);
     min-height: 52px;
+    border: 0;
+    border-radius: 26px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.botao-enviar:hover {
+    background-color: var(--verde-claro);
+}
+
+/* Resultado do envio do formulário */
+
+.feedback-form {
+    min-height: 24px;
+    color: var(--verde-claro);
+    font-weight: 600;
+    line-height: 1.6;
 }
 
 
@@ -364,6 +403,12 @@
    ========================================================================== */
 
 @media (max-width: 850px) {
+    .contato-empresa {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding-bottom: 40px;
+    }
+
     .sobre-proposta,
     .sobre-empresa,
     .sobre-missao,

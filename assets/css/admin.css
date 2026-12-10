@@ -1,0 +1,102 @@
+/* PÁGINA ADMIN - Lucas
+   O cartão, os campos e os botões vêm do cadastro.css */
+
+.cartao-largo {
+    max-width: 960px;
+}
+
+.cartao-largo + .cartao-largo {
+    margin-top: 28px;
+}
+
+.formulario-cartao h2 {
+    font: 700 clamp(22px, 3vw, 28px) "Space Grotesk", sans-serif;
+}
+
+/* 1. FORMULÁRIO: nome e e-mail lado a lado */
+.form-admin {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+}
+
+.form-admin .formulario-acoes {
+    grid-column: 1 / -1;
+}
+
+/* 2. PESQUISA */
+.pesquisa {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+/* 3. LISTA */
+.lista-cadastros {
+    margin: 12px 0 24px;
+    list-style: none;
+}
+
+.cadastro-item {
+    display: grid;
+    grid-template-columns: 170px 1fr 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(0, 194, 168, .2);
+}
+
+.cadastro-data {
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.cadastro-nome,
+.cadastro-email {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.botao-excluir {
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid #FF8A8A;
+    border-radius: 22px;
+    background-color: transparent;
+    color: #FF8A8A;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
+}
+
+.botao-excluir:hover {
+    background-color: #FF8A8A;
+    color: var(--fundo-escuro);
+}
+
+/* 4. TELAS MENORES */
+@media (max-width: 750px) {
+    .form-admin,
+    .pesquisa {
+        grid-template-columns: 1fr;
+    }
+
+    .cadastro-item {
+        grid-template-columns: 1fr auto;
+        gap: 4px 16px;
+    }
+
+    .cadastro-data,
+    .cadastro-nome,
+    .cadastro-email {
+        grid-column: 1;
+    }
+
+    .cadastro-item .botao-excluir {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+    }
+}

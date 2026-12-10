@@ -32,6 +32,7 @@
 }
 
 .servico-card {
+    position: relative;
     flex: 1 1 250px;
     display: flex;
     flex-direction: column;
@@ -86,6 +87,43 @@
 
 .servico-card li::marker {
     color: var(--verde);
+}
+
+/* Link "Nos contate": aparece ao passar o mouse ou ao chegar com o teclado */
+.servico-contato {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 12px;
+    color: var(--verde-claro);
+    font-size: 15px;
+    font-weight: 700;
+    opacity: 0;
+    transition: opacity .3s;
+}
+
+/* A área de clique do link ocupa o card inteiro */
+.servico-contato::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: 18px;
+}
+
+.servico-card:hover .servico-contato,
+.servico-contato:focus-visible {
+    opacity: 1;
+}
+
+/* No celular não existe hover, então o link fica sempre visível */
+@media (hover: none) {
+    .servico-contato {
+        opacity: 1;
+    }
 }
 
 /* 2. SELOS: faixa centralizada abaixo dos cards */

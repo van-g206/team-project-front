@@ -15,6 +15,7 @@ Site institucional fictício de um laboratório de pesquisa e desenvolvimento em
 
 - [Visão geral](#visão-geral)
 - [Funcionalidades](#funcionalidades)
+- [Cadastro e Admin](#cadastro-e-admin)
 - [Seções do site](#seções-do-site)
 - [Tecnologias](#tecnologias)
 - [Estrutura do projeto](#estrutura-do-projeto)
@@ -29,27 +30,59 @@ Site institucional fictício de um laboratório de pesquisa e desenvolvimento em
 
 ## Visão geral
 
-O LYTOS é uma página institucional de página única (*single page*) que apresenta serviços e soluções de robótica avançada, com identidade visual tecnológica (tema escuro, tons de verde-água e fundo em grade). Além da página principal, o projeto inclui três páginas institucionais: Privacidade, Termos de Uso e Suporte.
+O LYTOS é um site institucional que apresenta serviços e soluções de robótica avançada, com identidade visual tecnológica (tema escuro, tons de verde-água e fundo em grade). Além da página principal, o projeto tem páginas de **Cadastro** e **Admin**, que guardam os dados no Local Storage do navegador, uma página de **Login** e três páginas institucionais: Privacidade, Termos de Uso e Suporte.
 
-> **Importante:** o projeto é **exclusivamente front-end** e tem fins acadêmicos. Não há backend, banco de dados ou autenticação real. Empresa, indicadores, telefone e demais dados institucionais são **fictícios**.
+> **Importante:** o projeto é **exclusivamente front-end** e tem fins acadêmicos. Não há backend, banco de dados ou autenticação real: o login é demonstrativo e a senha não é armazenada. Empresa, indicadores, telefone e demais dados institucionais são **fictícios**.
 
 ## Funcionalidades
 
 - **Navegação fixa (sticky)** com links por âncora e rolagem suave.
 - **Menu responsivo** com botão mobile e atributos de acessibilidade (`aria-expanded`, rótulo dinâmico).
-- **Hero** com título de impacto, imagem de fundo com máscara em gradiente e chamadas para ação.
+- **Hero** com título de impacto, em que a palavra "inteligente" troca de fonte e de tom letra por letra, imagem de fundo com máscara em gradiente e chamadas para ação.
 - **Indicadores** de destaque (disponibilidade, latência, projetos e países), com valores fixos e demonstrativos.
 - **Carrossel de produtos** com 3 imagens e 3 vídeos:
-  - navegação circular por setas e por rolagem horizontal (`scroll-snap`);
-  - destaque automático do cartão central;
+  - navegação circular por setas, por clique nos cards do lado ou arrastando com o dedo;
+  - destaque do card central, sempre com um card de cada lado;
+  - capa em cada vídeo, exibida enquanto ele carrega ou se o navegador não conseguir tocá-lo;
   - avanço automático a cada 3 s para imagens;
   - vídeos aguardam o fim da reprodução antes de avançar;
   - pausa ao interagir (mouse/toque) ou ao trocar de aba.
-- **Serviços** em quatro cards (com ícones Font Awesome) e selos de certificação, garantia e suporte.
+- **Serviços** em quatro cards (com ícones Font Awesome) e selos de certificação, garantia e suporte. Ao passar o mouse, o card mostra **Nos contate**, que leva ao contato com uma mensagem pronta sobre o serviço.
 - **Sobre:** Quem Somos, Sobre a Empresa, Missão e Diferenciais.
-- **Contato:** dados da empresa e formulário (nome, e-mail e mensagem). *Veja o status do formulário em [Problemas conhecidos](#problemas-conhecidos).*
-- **Rodapé** com logo e links institucionais.
+- **Contato:** dados da empresa e formulário (nome, e-mail e mensagem), com validação em JavaScript. O envio é simulado.
+- **Cadastro:** formulário com cinco campos, validação, botão **Limpar** e gravação no Local Storage. Após o envio, leva à página de login.
+- **Login** demonstrativo, aberto após o cadastro.
+- **Admin:** inclui, lista, pesquisa e exclui usuários (veja [Cadastro e Admin](#cadastro-e-admin)).
+- **Rodapé** com logo, links institucionais e **currículos da equipe**.
 - **Páginas institucionais** (Privacidade, Termos de Uso e Suporte) com menu lateral "Nesta página".
+
+## Cadastro e Admin
+
+As duas páginas usam a mesma lista, guardada em uma **única chave** do Local Storage (`cadastros`), em formato JSON:
+
+```json
+[
+  {
+    "id": 1,
+    "nome": "José da Silva",
+    "email": "jose@exemplo.com",
+    "telefone": "(43) 99999-0000",
+    "dataEnvio": "10/12/2026, 17:50:27"
+  }
+]
+```
+
+Cadastros feitos pela página Admin têm apenas `id`, `nome`, `email` e `dataEnvio`.
+
+| Funcionalidade | Onde | Função |
+| --- | --- | --- |
+| Incluir na lista e no Local Storage | Cadastro e Admin | `incluirCadastro()` em `armazenamento.js` |
+| Excluir um item | Admin | `excluirItem()` em `admin.js` e `excluirCadastro()` em `armazenamento.js` |
+| Excluir todos os itens | Admin | `excluirTodosCadastros()` em `armazenamento.js` |
+| Pesquisar por nome ou e-mail, sem diferenciar maiúsculas e acentos | Admin | `pesquisarCadastros()` em `admin.js` |
+| Limpar os campos e as mensagens de erro | Cadastro e Admin | `limparFormulario()` em `validacao.js` |
+
+Tudo foi feito com as APIs **DOM** e **Web Storage**, sem bibliotecas JavaScript.
 
 ## Seções do site
 
@@ -57,9 +90,9 @@ O LYTOS é uma página institucional de página única (*single page*) que apres
 | --- | --- | --- |
 | `#inicio` | Hero, chamadas para ação e indicadores | — |
 | `#produtos` | Carrossel de imagens e vídeos | — |
-| `#servicos` | Quatro áreas de serviço e selos | O link "Tecnologia" do menu ainda aponta para `#tecnologia`, que não existe |
+| `#servicos` | Quatro áreas de serviço e selos | É o destino do link "Tecnologia" do menu |
 | `#sobre` | Quem somos, empresa, missão e diferenciais | — |
-| *(sem ID)* | Contato e formulário | Os links `#contato` (menu e botão "Entrar") ainda não têm destino |
+| `#contato` | Contato e formulário | — |
 
 ## Tecnologias
 
@@ -67,9 +100,10 @@ O LYTOS é uma página institucional de página única (*single page*) que apres
 | --- | --- |
 | **HTML5** | Estrutura semântica e elementos de mídia |
 | **CSS3** | Variáveis CSS, Flexbox, Grid, gradientes, máscaras e media queries |
-| **JavaScript (vanilla)** | Menu mobile e carrossel; sem frameworks |
+| **JavaScript (vanilla)** | Menu mobile, carrossel, animação do título, contato, cadastro e admin; sem frameworks |
+| **Web Storage (Local Storage)** | Armazenamento dos cadastros em JSON |
 | **Font Awesome 6.5.2** (CDN) | Ícones |
-| **Google Fonts** | Inter e Space Grotesk |
+| **Google Fonts** | Inter e Space Grotesk; Orbitron, Playfair Display e Space Mono na animação do título |
 | **Figma** | Prototipação (não é dependência de execução) |
 | **Git / GitHub Pages** | Versionamento e hospedagem |
 
@@ -87,18 +121,29 @@ team-project-front/
     │   ├── hero.css          # Hero, indicadores e carrossel
     │   ├── servicos.css      # Seção de serviços
     │   ├── sobre.css         # Seção Sobre e Contato (formulário)
-    │   ├── footer.css        # Rodapé
+    │   ├── footer.css        # Rodapé e currículos
+    │   ├── cadastro.css      # Cartão, campos e botões de Cadastro, Login e Admin
+    │   ├── admin.css         # Pesquisa e lista da página Admin
     │   └── institucional.css # Páginas de Privacidade, Termos e Suporte
     ├── js/
     │   ├── main.js           # Menu mobile
-    │   └── hero.js           # Carrossel
+    │   ├── hero.js           # Carrossel
+    │   ├── titulo.js         # Animação da palavra "inteligente"
+    │   ├── contato.js        # Mensagem pronta e validação do contato
+    │   ├── armazenamento.js  # Leitura e gravação dos cadastros no Local Storage
+    │   ├── validacao.js      # Validação e limpeza dos formulários
+    │   ├── cadastro.js       # Página de cadastro
+    │   └── admin.js          # Página admin: incluir, listar, pesquisar e excluir
     ├── html/
+    │   ├── cadastro.html
+    │   ├── login.html
+    │   ├── admin.html
     │   ├── privacidade.html
     │   ├── termos.html
     │   └── suporte.html
     └── img/
         ├── banner-robo.jpg   # Fundo do hero
-        ├── carousel/         # 3 imagens e 3 vídeos do carrossel
+        ├── carousel/         # 3 imagens, 3 vídeos e as capas dos vídeos
         └── icons/            # Logos e ícones (PNG/SVG)
 ```
 
@@ -107,7 +152,11 @@ team-project-front/
 | Arquivo | Depende de |
 | --- | --- |
 | `main.js` | Classes `.botao-menu`, `.links-navegacao` e `.aberto` (HTML + `style.css`) |
-| `hero.js` | Classes do carrossel e `.foco` (HTML + `hero.css`); apesar do nome, controla o carrossel, não o hero |
+| `hero.js` | Classes do carrossel, `.foco`, `.anterior` e `.proximo` (HTML + `hero.css`); apesar do nome, controla o carrossel, não o hero |
+| `cadastro.js` e `admin.js` | `armazenamento.js` e `validacao.js`, carregados antes deles |
+| `contato.js` | `validacao.js` e as classes `.servico-card` e `.servico-contato` |
+| `titulo.js` | Classe `.inteligente` (HTML) e as classes `.fonte-*` e `.tom-*` (`hero.css`) |
+| `admin.html` | `cadastro.css` (base dos formulários) e `admin.css` |
 | `hero.css` | Variáveis de cor de `style.css` e `banner-robo.jpg` (caminho relativo ao CSS) |
 | `institucional.css` | Possui variáveis próprias (`--bg`, `--accent` etc.), com os mesmos valores da paleta principal |
 
@@ -154,6 +203,8 @@ Ou use a extensão **Live Server** do VS Code.
 | `servicos.css` | 950px e 480px |
 | `sobre.css` | 850px, 800px e 480px |
 | `footer.css` | 600px |
+| `cadastro.css` | 600px |
+| `admin.css` | 750px |
 | `institucional.css` | 750px |
 
 **Boas práticas aplicadas**
@@ -162,7 +213,7 @@ Ou use a extensão **Live Server** do VS Code.
 - Navegação com `aria-label` e estados `aria-expanded`.
 - Foco visível para teclado (`:focus-visible`).
 - Imagem decorativa do hero com `aria-hidden`.
-- `prefers-reduced-motion` tratado em CSS (`style.css` e `institucional.css`); o carrossel em JavaScript ainda não respeita essa preferência.
+- `prefers-reduced-motion` tratado em CSS (`style.css` e `institucional.css`) na animação do título e no carrossel, que deixa de avançar sozinho.
 
 ## Guia para contribuir
 
@@ -170,14 +221,14 @@ Ou use a extensão **Live Server** do VS Code.
 - Cada seção tem seu próprio CSS; evite editar estilos de outra seção sem combinar com a equipe.
 - Ao criar uma seção nova, defina um **`id`** e confira que os links do menu apontam para ele.
 - Mudanças em classes do menu exigem ajuste conjunto em HTML, `style.css` e `main.js`; o mesmo vale para o carrossel (HTML, `hero.css` e `hero.js`).
-- Use caminhos **relativos** para recursos (veja o item sobre as páginas institucionais em [Problemas conhecidos](#problemas-conhecidos)).
+- Use caminhos **relativos** para recursos.
 
 ### Divisão de responsabilidades
 
 | Integrante | Responsabilidades |
 | --- | --- |
-| Vanessa | Estrutura principal, fundo, header/nav, hero e carrossel, consistência visual |
-| Lucas | Serviços, cards, descrições, botões e interações |
+| Vanessa | Estrutura principal, fundo, header/nav, hero e carrossel, consistência visual, página de cadastro e currículos no rodapé |
+| Lucas | Serviços, cards, descrições, botões e interações, página admin e README |
 | Rebeca | Sobre, contato, formulário e validações |
 
 ## Roadmap
@@ -188,37 +239,22 @@ Ou use a extensão **Live Server** do VS Code.
 - [x] Seção de serviços
 - [x] Seção Sobre
 - [x] Rodapé e páginas de Privacidade, Termos e Suporte
-- [ ] Corrigir âncoras do menu (`#tecnologia` e `#contato`)
-- [ ] Implementar envio e validação do formulário de contato (JavaScript)
-- [ ] Interface de login / conteúdo exclusivo (o botão "Entrar" hoje só leva ao contato)
-- [ ] Padronizar textos e dados institucionais
-- [ ] Otimizar o peso das imagens e dos vídeos
+- [x] Páginas de Cadastro e Login
+- [x] Página Admin com inclusão, listagem, pesquisa e exclusão
+- [x] Currículos da equipe no rodapé
+- [x] Validação do formulário de contato e mensagem pronta a partir dos serviços
+- [x] Animação do título
+- [x] Otimizar o peso das imagens e dos vídeos
 - [ ] Testes em diferentes navegadores e dispositivos
 
 ## Problemas conhecidos
 
-**Navegação e estrutura**
-- O link **Tecnologia** aponta para `#tecnologia`, que não existe (a seção de serviços usa `#servicos`).
-- Os links **Contato** e **Entrar** apontam para `#contato`, mas a seção de contato não tem esse `id`.
-- O HTML abre `<main>` sem fechá-lo e termina com um `</section>` sem abertura correspondente.
-- O título da aba ainda é "Site de Robótica".
-
-**Formulário de contato**
-- Não há JavaScript de envio ou validação: os elementos de erro e feedback existem no HTML, mas não estão ligados a nenhum script, e enviar o formulário apenas recarrega a página.
-- O atributo está escrito `novilidate` (o correto é `novalidate`), então ele não tem efeito.
-
-**Páginas institucionais**
-- Privacidade, Termos e Suporte carregam o CSS por caminho absoluto (`/assets/css/institucional.css`). Em um GitHub Pages de projeto (`.../team-project-front/`), esse caminho aponta para a raiz do domínio e o estilo pode não ser carregado. Prefira `../css/institucional.css`.
-
-**Conteúdo**
-- Número de países inconsistente: 28 nos indicadores e na missão, "mais de 10" no contato.
-- O texto alterna entre "Lytos" e "a nossa empresa".
-- Telefone e endereço são placeholders.
-
-**Desempenho e mídia**
-- Os vídeos pesam cerca de 20 MB, 37 MB e 65 MB, e `img1.jpg` tem cerca de 2,4 MB.
+- Os cadastros ficam somente no navegador em que foram feitos; limpar os dados do navegador apaga a lista.
+- O login é demonstrativo: nenhum dado é conferido.
+- O formulário de contato valida os campos, mas não envia e-mail, porque não há backend.
+- Telefone e endereço da empresa são fictícios.
 - Os vídeos não têm controles nativos; a reprodução depende do script e das regras de autoplay do navegador.
-- Origem e licença das imagens, vídeos e logos devem ser confirmadas antes de qualquer uso fora do contexto acadêmico.
+- `img2.jpg` é de domínio público: [Chemical Genomics Robot](https://commons.wikimedia.org/wiki/File:Chemical_Genomics_Robot.jpg), de Maggie Bartlett (National Human Genome Research Institute). Origem e licença das demais imagens, vídeos e logos devem ser confirmadas antes de qualquer uso fora do contexto acadêmico.
 
 ## Equipe
 

@@ -73,6 +73,63 @@
     color: #6386A0;
 }
 
+/* Animação da palavra "inteligente" (titulo.js): cada letra é um span.
+   A altura fixa impede que a troca de fonte empurre o resto do título. */
+.inteligente {
+    height: 1.07em;
+    white-space: nowrap;
+}
+
+.titulo-principal .letra {
+    display: inline;
+    transition: color .3s;
+}
+
+.texto-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.fonte-0 {
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.fonte-1 {
+    font-family: "Orbitron", sans-serif;
+    font-size: .82em;
+}
+
+.fonte-2 {
+    font-family: "Playfair Display", serif;
+}
+
+.fonte-3 {
+    font-family: "Space Mono", monospace;
+    font-size: .9em;
+}
+
+.tom-0 {
+    color: #00E5C8;
+}
+
+.tom-1 {
+    color: #65F3E3;
+}
+
+.tom-2 {
+    color: #00C2A8;
+}
+
+.tom-3 {
+    color: #A8FAF0;
+}
+
+.tom-4 {
+    color: #1FD1B9;
+}
+
 .inicio-conteudo > p:not(.titulo) {
     max-width: 580px;
     margin-top: 28px;
@@ -190,46 +247,65 @@
     position: relative;
     max-width: 1180px;
     margin: auto;
+    touch-action: pan-y; /* o arraste horizontal é tratado no hero.js */
 }
 
+/* O padding em % dá a altura da lista e acompanha a largura da tela */
 .carrossel-lista {
-    display: flex;
-    gap: 20px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 20px calc(50% - 140px);
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+    position: relative;
+    padding-top: 33%;
+    overflow: hidden;
 }
 
-.carrossel-lista::-webkit-scrollbar {
-    display: none;
-}
-
+/* Todos os cards ficam no centro; as classes abaixo levam cada um ao seu lugar.
+   Quem não está no centro nem dos lados fica invisível atrás. */
 .carrossel-cartao {
-    flex: 0 0 280px;
+    position: absolute;
+    top: 6%;
+    left: 28%;
+    width: 44%;
+    height: 88%;
     border: 1px solid rgba(0,194,168,.4);
     border-radius: 18px;
     overflow: hidden;
-    opacity: .55;
-    transform: scale(.94);
-    scroll-snap-align: center;
-    transition: opacity .3s, transform .3s, box-shadow .3s;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(.6);
+    transition: opacity .5s, transform .5s, visibility .5s;
     background: var(--fundo-escuro);
 }
 
+.carrossel-cartao.anterior,
+.carrossel-cartao.proximo {
+    z-index: 1;
+    opacity: .5;
+    visibility: visible;
+    cursor: pointer;
+}
+
+.carrossel-cartao.anterior {
+    transform: translateX(-72%) scale(.8);
+}
+
+.carrossel-cartao.proximo {
+    transform: translateX(72%) scale(.8);
+}
+
 .carrossel-cartao.foco {
+    z-index: 2;
     opacity: 1;
+    visibility: visible;
     transform: scale(1);
-    box-shadow: 0 0 28px rgba(0,194,168,.3);
+    box-shadow: 0 0 20px rgba(0,194,168,.3);
 }
 
 .carrossel-cartao img,
 .carrossel-cartao video {
     display: block;
     width: 100%;
-    height: 370px;
+    height: 100%;
     object-fit: cover;
+    object-position: center 42%;
 }
 
 .carrossel-botao-esquerda,
@@ -237,7 +313,7 @@
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    z-index: 2;
+    z-index: 3;
     width: 42px;
     height: 42px;
     border: 1px solid rgba(255,255,255,.3);
@@ -305,6 +381,16 @@
         grid-template-columns: 1fr;
     }
 
+    /* Card maior no celular, com uma ponta dos vizinhos aparecendo */
+    .carrossel-lista {
+        padding-top: 85%;
+    }
+
+    .carrossel-cartao {
+        left: 11%;
+        width: 78%;
+    }
+
     .secao-galeria,
     .secao-informacoes {
         padding-top: 55px;
@@ -337,19 +423,5 @@
 
     .estatistica {
         padding: 15px 10px;
-    }
-
-    .carrossel-cartao {
-        flex-basis: 240px;
-    }
-
-    .carrossel-lista {
-        padding-left: calc(50% - 120px);
-        padding-right: calc(50% - 120px);
-    }
-
-    .carrossel-cartao img,
-    .carrossel-cartao video {
-        height: 320px;
     }
 }

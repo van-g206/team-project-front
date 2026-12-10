@@ -52,6 +52,42 @@
     text-underline-offset: 4px;
 }
 
+.rodape-curriculos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 28px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+.rodape-curriculos h2 {
+    font: 600 16px "Space Grotesk", sans-serif;
+}
+
+.rodape-curriculos ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    list-style: none;
+}
+
+.rodape-curriculos a {
+    font-size: 15px;
+    transition: color .2s;
+}
+
+.rodape-curriculos a:hover {
+    color: var(--verde-claro);
+    text-decoration: underline;
+}
+
+.rodape-curriculos i {
+    color: var(--verde-claro);
+}
+
 .rodape-inferior {
     margin: 20px auto 0;
     padding-top: 12px;
@@ -90,7 +126,14 @@
     }
 
     .rodape-links {
+        justify-content: center;
         gap: 12px 20px;
+    }
+
+    .rodape-curriculos,
+    .rodape-curriculos ul {
+        flex-direction: column;
+        align-items: center;
     }
 
     .rodape-links a {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Site de Robótica</title>
+  <title>Lytos | Robótica inteligente para o futuro</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="./assets/css/sobre.css">
   <link rel="stylesheet" href="./assets/css/style.css">
@@ -12,6 +12,9 @@
   <link rel="stylesheet" href="./assets/css/footer.css">
   <script src="./assets/js/main.js" defer></script>
   <script src="./assets/js/hero.js" defer></script>
+  <script src="./assets/js/titulo.js" defer></script>
+  <script src="./assets/js/validacao.js" defer></script>
+  <script src="./assets/js/contato.js" defer></script>
 </head>
 <body>
 
@@ -26,9 +29,11 @@
           <a href="#servicos">Tecnologia</a>
           <a href="#sobre">Sobre</a>
           <a href="#contato">Contato</a>
+          <a href="./assets/html/cadastro.html">Cadastro</a>
+          <a href="./assets/html/admin.html">Admin</a>
         </div>
 
-        <a class="botao-entrar" href="#contato">Entrar</a>
+        <a class="botao-entrar" href="./assets/html/login.html">Entrar</a>
         <button class="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="links-navegacao"><i class="fas fa-bars"></i></button>
       </nav>
     </div>
@@ -88,19 +93,19 @@
     <div class="titulo-secao"><span>CONHEÇA NOSSA TECNOLOGIA</span><h2>Produtos</h2><p>Explore imagens e demonstrações dos nossos projetos.</p></div>
     <div class="carrossel">
       <div class="carrossel-lista">
-        <div class="carrossel-cartao"><img src="./assets/img/carousel/img1.jpg" alt="Robô 1"></div>
-        <div class="carrossel-cartao"><img src="./assets/img/carousel/img2.jpg" alt="Robô 2"></div>
-        <div class="carrossel-cartao"><img src="./assets/img/carousel/img3.jpg" alt="Robô 3"></div>
-        <div class="carrossel-cartao"><video src="./assets/img/carousel/video1.mp4" aria-label="Robô 4" muted playsinline preload="metadata"></video></div>
-        <div class="carrossel-cartao"><video src="./assets/img/carousel/video2.mp4" aria-label="Robô 5" muted playsinline preload="metadata"></video></div>
-        <div class="carrossel-cartao"><video src="./assets/img/carousel/video3.mp4" aria-label="Robô 6" muted playsinline preload="metadata"></video></div>
+        <div class="carrossel-cartao"><img src="./assets/img/carousel/img1.jpg" alt="Braço robótico colaborativo com scanner 3D"></div>
+        <div class="carrossel-cartao"><img src="./assets/img/carousel/img2.jpg" alt="Braços robóticos amarelos em um laboratório automatizado"></div>
+        <div class="carrossel-cartao"><img src="./assets/img/carousel/img3.jpg" alt="Robô humanoide visto de perfil"></div>
+        <div class="carrossel-cartao"><video src="./assets/img/carousel/video1.mp4" poster="./assets/img/carousel/video1.jpg" aria-label="Vídeo: rede de dados conectada" muted playsinline preload="metadata"></video></div>
+        <div class="carrossel-cartao"><video src="./assets/img/carousel/video2.mp4" poster="./assets/img/carousel/video2.jpg" aria-label="Vídeo: braço robótico industrial em movimento" muted playsinline preload="metadata"></video></div>
+        <div class="carrossel-cartao"><video src="./assets/img/carousel/video3.mp4" poster="./assets/img/carousel/video3.jpg" aria-label="Vídeo: cabos de rede em um servidor" muted playsinline preload="metadata"></video></div>
       </div>
-      <button class="carrossel-botao-esquerda" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
-      <button class="carrossel-botao-direita" aria-label="Próximo"><i class="fas fa-chevron-right"></i></button>
+      <button type="button" class="carrossel-botao-esquerda" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+      <button type="button" class="carrossel-botao-direita" aria-label="Próximo"><i class="fas fa-chevron-right"></i></button>
     </div>
   </section>
 
-  <!-- Seção de Serviços, parte do Fares, pq a vanessa meio que já fez o produto fez a boa tmj-->
+  <!-- Seção de Serviços - Parte LUCAS -->
   
   <section id="servicos" class="secao-servicos">
     <div class="titulo-servicos"> <span> CONHEÇA NOSSAS ESPECIALIDADES</span><h2>Nossos Serviços</h2></div>
@@ -116,6 +121,7 @@
           <li>Ajuste Personalizado</li>
           <li>Documentação e Criação de Manual</li>
         </ul>
+        <a class="servico-contato" href="#contato">Nos contate <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </article>
 
       <article class="servico-card">
@@ -128,6 +134,7 @@
           <li>Integração Nativa com sistemas legados</li>
           <li>Treinamento e Mentoria inclusos</li>
         </ul>
+        <a class="servico-contato" href="#contato">Nos contate <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </article>
 
       <article class="servico-card">
@@ -140,6 +147,7 @@
           <li>Redes industriais (Wi-Fi 6, 5G privado)</li>
           <li>Monitoramento com Visão Computacional</li>
         </ul>
+        <a class="servico-contato" href="#contato">Nos contate <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </article>
 
       <article class="servico-card">
@@ -152,6 +160,7 @@
           <li>Intralogística</li>
           <li>Treinamento de Visão Computacional embarcada</li>
         </ul>
+        <a class="servico-contato" href="#contato">Nos contate <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </article>
     </div>
 
@@ -197,10 +206,12 @@
       <!-- Diferenciais da empresa -->
        <div class="sobre-empresa">
         <h2>Nossos Diferenciais</h2>
-            <p>Sistemas autônomos de alta precisão com IA.</p>
-            <p>Monitoramento e automação inteligente para otimização de processos.</p>
-            <p>Percepção multissensorial para ambientes complexos.</p>
-            <p>Equipe de especialistas dedicados e suporte técnico de excelência.</p>
+        <ul class="lista-diferenciais">
+            <li>Sistemas autônomos de alta precisão com IA.</li>
+            <li>Monitoramento e automação inteligente para otimização de processos.</li>
+            <li>Percepção multissensorial para ambientes complexos.</li>
+            <li>Equipe de especialistas dedicados e suporte técnico de excelência.</li>
+        </ul>
        </div>
   </section>
 
@@ -212,15 +223,15 @@
         
       <!-- Informações de contato da empresa -->
         <p><strong>Informações de Contato: </strong></p>
-        <p></i>Email: contato@lytos.com</p>
-        <p></i>Endereço: Centro de tecnologia e Robótica LYTOS.</p>
-        <p></i>Atuação: Presente em mais de 10 países.</p>
+        <p>Email: contato@lytos.com</p>
+        <p>Endereço: Centro de tecnologia e Robótica LYTOS.</p>
+        <p>Atuação: Presente em mais de 28 países.</p>
         <p>Telefone: (11) 99999-9999</p>
       </div>
 
       <!-- Formulário de contato -->
       <div class="contato-formulario">
-        <form id="form-contato" class="formulario-contato" novilidate>
+        <form id="form-contato" class="formulario-contato" novalidate>
           <div class="campo-grupo">
             <label for="nome">Nome completo:</label>
             <input type="text" id="nome" name="nome" placeholder="Digite seu nome." required>
@@ -230,18 +241,17 @@
           <div class="campo-grupo">
             <label for="email">Email:</label>
             <input type="email" id="email" name="email" placeholder="seu.email@exemplo.com" required>
-            <span class="erro" id="mensagem-erro-email"></span>
+            <span class="erro" id="erro-email"></span>
           </div>
 
           <div class="campo-grupo">
             <label for="mensagem">Mensagem:</label>
             <textarea id="mensagem" name="mensagem" rows="5" placeholder="Digite sua mensagem aqui." required></textarea>
-            <span class="mensagem-erro" id="erro-mensagem"></span>
+            <span class="erro" id="erro-mensagem"></span>
           </div>
 
           <button type="submit" class="botao-enviar">Enviar</button>
-          <div id="feedback-form" class="feedback-form">
-          </div>
+          <p id="feedback-form" class="feedback-form" role="status"></p>
         </form>
         </div>
     </section>
@@ -263,11 +273,22 @@
           </div>
 
           <nav class="rodape-links" aria-label="Links institucionais">
+            <a href="./assets/html/cadastro.html">Cadastro</a>
+            <a href="./assets/html/admin.html">Admin</a>
             <a href="./assets/html/privacidade.html">Privacidade</a>
             <a href="./assets/html/termos.html">Termos de Uso</a>
             <a href="./assets/html/suporte.html">Suporte</a>
           </nav>
         </div>
+
+        <section class="rodape-curriculos" aria-labelledby="titulo-curriculos">
+          <h2 id="titulo-curriculos">Currículos da equipe</h2>
+          <ul>
+            <li><a href="https://www.linkedin.com/in/lucas-fares-c/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> Lucas Fares</a></li>
+            <li><a href="https://www.linkedin.com/in/vanessa-thamiris-machado-de-oliveira/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> Vanessa Thamiris</a></li>
+            <li><a href="https://www.linkedin.com/in/rebeca-midena/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> Rebeca Midena</a></li>
+          </ul>
+        </section>
 
         <div class="rodape-inferior">
           <p>&copy; 2026 Lytos. Todos os direitos reservados.</p>

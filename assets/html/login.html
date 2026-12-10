@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Lytos</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cadastro.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body class="pagina-formulario">
+
+  <header>
+    <div class="cabecalho-conteudo">
+      <nav aria-label="Navegação principal">
+        <a class="marca" href="../../index.html" aria-label="Voltar à página inicial"><img class="logo" src="../img/icons/logo.png" alt="Logo da Lytos"></a>
+
+        <div class="links-navegacao" id="links-navegacao">
+          <a href="../../index.html#inicio">Início</a>
+          <a href="../../index.html#produtos">Produtos</a>
+          <a href="../../index.html#servicos">Tecnologia</a>
+          <a href="../../index.html#sobre">Sobre</a>
+          <a href="../../index.html#contato">Contato</a>
+          <a href="cadastro.html">Cadastro</a>
+          <a href="admin.html">Admin</a>
+        </div>
+
+        <a class="botao-entrar" href="login.html">Entrar</a>
+        <button class="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="links-navegacao"><i class="fas fa-bars"></i></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="formulario-pagina">
+    <section class="formulario-cartao" aria-labelledby="titulo-login">
+      <p class="etiqueta">ÁREA DO CLIENTE</p>
+      <h1 id="titulo-login">Entrar</h1>
+      <p class="formulario-descricao">Acesso demonstrativo: os dados não são conferidos.</p>
+
+      <form id="form-login" action="../../index.html">
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="nome@exemplo.com" autocomplete="email" required>
+        </div>
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" placeholder="Digite sua senha" autocomplete="current-password" required>
+        </div>
+        <div class="formulario-acoes">
+          <button type="submit" class="botao-principal">Entrar</button>
+        </div>
+      </form>
+
+      <p class="formulario-rodape">Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-conteudo">
+      <div class="rodape-marca">
+        <img class="logo-footer" src="../img/icons/logoSemNome.png" alt="Símbolo da Lytos">
+        <p class="rodape-descricao">Tecnologia e inovação para construir um futuro mais inteligente.</p>
+      </div>
+
+      <nav class="rodape-links" aria-label="Links do rodapé">
+        <a href="cadastro.html">Cadastro</a>
+        <a href="admin.html">Admin</a>
+        <a href="privacidade.html">Privacidade</a>
+        <a href="termos.html">Termos de Uso</a>
+        <a href="suporte.html">Suporte</a>
+      </nav>
+    </div>
+
+    <div class="rodape-inferior">
+      <p>&copy; 2026 Lytos. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>

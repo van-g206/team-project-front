@@ -1,169 +1,133 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const lista = document.querySelector('.carrossel-lista');
-  const cartoes = [...document.querySelectorAll('.carrossel-cartao')];
-  const videos = [...document.querySelectorAll('.carrossel-cartao video')];
-  const carrossel = document.querySelector('.carrossel');
-  const botaoEsquerda = document.querySelector('.carrossel-botao-esquerda');
-  const botaoDireita = document.querySelector('.carrossel-botao-direita');
+// Carrossel circular de produtos: o card do centro fica em destaque,
+// com um card de cada lado. Depois do último vem o primeiro.
+const carrossel = document.querySelector('.carrossel');
+const cartoes = [...carrossel.querySelectorAll('.carrossel-cartao')];
+const videos = [...carrossel.querySelectorAll('video')];
 
-  const TEMPO_POR_IMAGEM = 3000; 
-  let indiceAtual = 0;           // card mais perto do centro agora
-  let indiceAtivo = -1;          // último card que "ativamos"
-  let temporizadorTroca = null;
-  let temporizadorRolagem = null;
-  let usuarioEmCima = false;     // mouse em cima ou dedo tocando
+const TEMPO_POR_IMAGEM = 3000;
+const DISTANCIA_DO_ARRASTE = 40; // em pixels, para o dedo trocar de card
 
-  function videoDoCartao(indice) {
-    return cartoes[indice].querySelector('video');
-  }
+const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function descobrirIndiceCentral() {
-    const centroDaLista = lista.getBoundingClientRect().left + lista.clientWidth / 2;
-    let indiceCentral = 0;
-    let menorDistancia = Infinity;
+let indiceAtual = 0;
+let temporizadorTroca = null;
+let usuarioEmCima = false; // mouse em cima ou dedo tocando
+let inicioDoToque = 0;
 
-    cartoes.forEach((cartao, indice) => {
-      const area = cartao.getBoundingClientRect();
-      const distancia = Math.abs(centroDaLista - (area.left + area.width / 2));
+// Distância de um card até o centro, pelo caminho mais curto do círculo.
+// Ex.: com 6 cards, o último está a -1 do primeiro.
+function distanciaDoCentro(indice) {
+  const total = cartoes.length;
+  const distancia = (indice - indiceAtual + total) % total;
+  return distancia > total / 2 ? distancia - total : distancia;
+}
 
-      if (distancia < menorDistancia) {
-        menorDistancia = distancia;
-        indiceCentral = indice;
-      }
-    });
+// As classes definem a posição de cada card (ver hero.css).
+function posicionarCartoes() {
+  cartoes.forEach((cartao, indice) => {
+    const distancia = distanciaDoCentro(indice);
+    cartao.classList.toggle('foco', distancia === 0);
+    cartao.classList.toggle('anterior', distancia === -1);
+    cartao.classList.toggle('proximo', distancia === 1);
+  });
+}
 
-    return indiceCentral;
-  }
+function pararTroca() {
+  clearTimeout(temporizadorTroca);
+}
 
-  // Aplica a classe "foco" no card central
-  function destacarCartaoCentral() {
-    indiceAtual = descobrirIndiceCentral();
+// Agenda a ida para o próximo card.
+function agendarTroca() {
+  pararTroca();
+  if (usuarioEmCima || menosMovimento || document.hidden) return;
 
-    cartoes.forEach((cartao, indice) => {
-      cartao.classList.toggle('foco', indice === indiceAtual);
-    });
-  }
+  // Durante um vídeo, quem chama o próximo card é o evento "ended".
+  const video = cartoes[indiceAtual].querySelector('video');
+  if (video && !video.paused && !video.ended) return;
 
-  // Rola a lista (e só a lista) até o card escolhido
-  function irParaCartao(indice) {
-    const total = cartoes.length;
-    const indiceCorrigido = (indice + total) % total;
+  temporizadorTroca = setTimeout(() => irParaCartao(indiceAtual + 1), TEMPO_POR_IMAGEM);
+}
 
-    const cartao = cartoes[indiceCorrigido];
-    const posicaoParaCentralizar =
-      cartao.offsetLeft - (lista.clientWidth - cartao.offsetWidth) / 2;
-
-    lista.scrollTo({ left: posicaoParaCentralizar, behavior: 'smooth' });
-  }
-
-  function irParaProximo() {
-    irParaCartao(indiceAtual + 1);
-  }
-
-  function irParaAnterior() {
-    irParaCartao(indiceAtual - 1);
-  }
-
-  function pararTroca() {
-    clearTimeout(temporizadorTroca);
-    temporizadorTroca = null;
-  }
-
-  // Decide quando passar para o próximo card
-  function agendarTroca() {
-    pararTroca();
-
-    if (usuarioEmCima || document.hidden) return;
-
-    const video = videoDoCartao(indiceAtual);
-
-    // quem chama o próximo card é o evento "ended" do vídeo
-    if (video && !video.ended && !video.paused) return;
-
-    temporizadorTroca = setTimeout(irParaProximo, TEMPO_POR_IMAGEM);
-  }
-
-  function aoMudarDeCartao() {
-    videos.forEach((video) => {
-      if (video.closest('.carrossel-cartao') !== cartoes[indiceAtual]) {
-        video.pause();
-        video.currentTime = 0;
-      }
-    });
-
-    const video = videoDoCartao(indiceAtual);
-    if (video) {
-      video.currentTime = 0;
-      video.play().catch(() => agendarTroca()); 
-    }
-
-    agendarTroca();
-  }
-
-  // Quando um vídeo termina, avança (se o usuário não estiver com o mouse em cima)
+// Toca o vídeo do centro e pausa os outros.
+// Se o navegador não conseguir tocar, a capa continua na tela e o carrossel segue.
+function atualizarVideos() {
   videos.forEach((video) => {
-    video.addEventListener('ended', () => {
-      const eVideoDoCentro = video.closest('.carrossel-cartao') === cartoes[indiceAtual];
-      if (eVideoDoCentro && !usuarioEmCima) {
-        irParaProximo();
-      }
-    });
+    if (video.closest('.carrossel-cartao') !== cartoes[indiceAtual]) video.pause();
   });
 
-  // ===== ROLAGEM DO CARROSSEL =====
-  lista.addEventListener('scroll', () => {
-    destacarCartaoCentral();
-    pararTroca();
+  const video = cartoes[indiceAtual].querySelector('video');
+  if (video && !menosMovimento) {
+    video.currentTime = 0;
+    video.play().catch(agendarTroca);
+  }
+}
 
-    clearTimeout(temporizadorRolagem);
-    temporizadorRolagem = setTimeout(() => {
-      if (indiceAtual !== indiceAtivo) {
-        indiceAtivo = indiceAtual;
-        aoMudarDeCartao();
-      } else {
-        agendarTroca();
-      }
-    }, 150);
-  }, { passive: true });
+function irParaCartao(indice) {
+  indiceAtual = (indice + cartoes.length) % cartoes.length;
+  posicionarCartoes();
+  atualizarVideos();
+  agendarTroca();
+}
 
-  window.addEventListener('resize', destacarCartaoCentral);
+// ===== BOTÕES E CLIQUE NOS CARDS DO LADO =====
+carrossel.querySelector('.carrossel-botao-direita').addEventListener('click', () => irParaCartao(indiceAtual + 1));
+carrossel.querySelector('.carrossel-botao-esquerda').addEventListener('click', () => irParaCartao(indiceAtual - 1));
 
-  // ===== BOTÕES ANTERIOR E PRÓXIMO =====
-  botaoDireita.addEventListener('click', irParaProximo);
-  botaoEsquerda.addEventListener('click', irParaAnterior);
-
-  // ===== Pausa quando o usuário interage ====
-  carrossel.addEventListener('mouseenter', () => {
-    usuarioEmCima = true;
-    pararTroca();
+cartoes.forEach((cartao, indice) => {
+  cartao.addEventListener('click', () => {
+    if (indice !== indiceAtual) irParaCartao(indice);
   });
-
-  carrossel.addEventListener('mouseleave', () => {
-    usuarioEmCima = false;
-    agendarTroca();
-  });
-
-  carrossel.addEventListener('touchstart', () => {
-    usuarioEmCima = true;
-    pararTroca();
-  }, { passive: true });
-
-  carrossel.addEventListener('touchend', () => {
-    usuarioEmCima = false;
-    agendarTroca();
-  });
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      pararTroca();
-      videos.forEach((video) => video.pause());
-    } else {
-      aoMudarDeCartao();
-    }
-  });
-
-  irParaCartao(0);
-  destacarCartaoCentral();
-  indiceAtivo = indiceAtual;
-  aoMudarDeCartao();
 });
+
+// ===== FIM DO VÍDEO =====
+videos.forEach((video) => {
+  video.addEventListener('ended', () => {
+    if (!usuarioEmCima) irParaCartao(indiceAtual + 1);
+  });
+});
+
+// ===== PAUSA QUANDO O USUÁRIO INTERAGE =====
+carrossel.addEventListener('mouseenter', () => {
+  usuarioEmCima = true;
+  pararTroca();
+});
+
+carrossel.addEventListener('mouseleave', () => {
+  usuarioEmCima = false;
+  agendarTroca();
+});
+
+// ===== ARRASTAR COM O DEDO =====
+carrossel.addEventListener('touchstart', (evento) => {
+  usuarioEmCima = true;
+  inicioDoToque = evento.touches[0].clientX;
+  pararTroca();
+}, { passive: true });
+
+carrossel.addEventListener('touchend', (evento) => {
+  const arraste = evento.changedTouches[0].clientX - inicioDoToque;
+  usuarioEmCima = false;
+
+  if (Math.abs(arraste) < DISTANCIA_DO_ARRASTE) {
+    agendarTroca();
+  } else {
+    irParaCartao(indiceAtual + (arraste < 0 ? 1 : -1));
+  }
+});
+
+carrossel.addEventListener('touchcancel', () => {
+  usuarioEmCima = false;
+  agendarTroca();
+});
+
+// ===== PAUSA AO TROCAR DE ABA =====
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    pararTroca();
+    videos.forEach((video) => video.pause());
+  } else {
+    irParaCartao(indiceAtual);
+  }
+});
+
+irParaCartao(0);
