@@ -16,6 +16,7 @@ Site institucional fictício de um laboratório de pesquisa e desenvolvimento em
 - [Visão geral](#visão-geral)
 - [Funcionalidades](#funcionalidades)
 - [Cadastro e Admin](#cadastro-e-admin)
+- [Critérios de avaliação](#critérios-de-avaliação)
 - [Seções do site](#seções-do-site)
 - [Tecnologias](#tecnologias)
 - [Estrutura do projeto](#estrutura-do-projeto)
@@ -50,10 +51,10 @@ O LYTOS é um site institucional que apresenta serviços e soluções de robóti
 - **Serviços** em quatro cards (com ícones Font Awesome) e selos de certificação, garantia e suporte. Ao passar o mouse, o card mostra **Nos contate**, que leva ao contato com uma mensagem pronta sobre o serviço.
 - **Sobre:** Quem Somos, Sobre a Empresa, Missão e Diferenciais.
 - **Contato:** dados da empresa e formulário (nome, e-mail e mensagem), com validação em JavaScript. O envio é simulado.
-- **Cadastro:** formulário com cinco campos, validação, botão **Limpar** e gravação no Local Storage. Após o envio, leva à página de login.
+- **Cadastro:** formulário com cinco campos (nome completo, e-mail, telefone, senha e confirmação de senha), validação, botão **Limpar** e gravação no Local Storage. A senha é validada, mas não é gravada. Após o envio, leva à página de login.
 - **Login** demonstrativo, aberto após o cadastro.
 - **Admin:** inclui, lista, pesquisa e exclui usuários (veja [Cadastro e Admin](#cadastro-e-admin)).
-- **Rodapé** com logo, links institucionais e **currículos da equipe**.
+- **Rodapé** com logo, links institucionais e **links para os currículos da equipe** (LinkedIn de cada integrante).
 - **Páginas institucionais** (Privacidade, Termos de Uso e Suporte) com menu lateral "Nesta página".
 
 ## Cadastro e Admin
@@ -83,6 +84,25 @@ Cadastros feitos pela página Admin têm apenas `id`, `nome`, `email` e `dataEnv
 | Limpar os campos e as mensagens de erro | Cadastro e Admin | `limparFormulario()` em `validacao.js` |
 
 Tudo foi feito com as APIs **DOM** e **Web Storage**, sem bibliotecas JavaScript.
+
+## Critérios de avaliação
+
+Mapa entre os critérios do projeto da disciplina e onde cada um está implementado:
+
+| Critério | Onde está |
+| --- | --- |
+| Página principal (HTML/CSS semânticos) | `index.html`, com `header`, `nav`, `main`, `section` e `footer` |
+| Página de cadastro (HTML/CSS semânticos) | `assets/html/cadastro.html` (`main`, `section`, `form`, `fieldset`/`legend` e `label` em todos os campos) e `assets/css/cadastro.css` |
+| Publicação no GitHub Pages | [Site online](https://van-g206.github.io/team-project-front/) |
+| README documentado | Este arquivo: descrição, estrutura do projeto e integrantes |
+| Currículo via link no rodapé da página principal | Seção "Currículos da equipe" no rodapé do `index.html` |
+| Incluir dados em uma lista e no Local Storage, em **uma única chave** com JSON | `incluirCadastro()` em `armazenamento.js` (chave `cadastros`) |
+| Excluir um item da lista e do Local Storage | `excluirItem()` em `admin.js` e `excluirCadastro()` em `armazenamento.js` |
+| Excluir todos os itens da lista e do Local Storage | `excluirTodosCadastros()` em `armazenamento.js`, acionada pelo botão "Excluir todos" do Admin |
+| Pesquisar um campo do formulário | `pesquisarCadastros()` em `admin.js` (por nome ou e-mail) |
+| Limpar os campos do formulário | `limparFormulario()` em `validacao.js`, usada pelos botões "Limpar" do Cadastro e do Admin |
+
+**Como testar:** abra `assets/html/cadastro.html`, preencha os cinco campos e envie; depois abra `assets/html/admin.html` para ver a lista, pesquisar, excluir um item ou excluir todos. Os dados ficam na chave `cadastros` (DevTools → Application → Local Storage).
 
 ## Seções do site
 
@@ -192,6 +212,16 @@ python -m http.server 5500
 
 Ou use a extensão **Live Server** do VS Code.
 
+**Páginas de Cadastro e Admin**
+
+| Página | Caminho |
+| --- | --- |
+| Cadastro | `assets/html/cadastro.html` |
+| Login | `assets/html/login.html` |
+| Admin | `assets/html/admin.html` |
+
+Também estão no menu e no rodapé da página principal.
+
 ## Responsividade e acessibilidade
 
 **Breakpoints**
@@ -244,8 +274,9 @@ Ou use a extensão **Live Server** do VS Code.
 - [x] Currículos da equipe no rodapé
 - [x] Validação do formulário de contato e mensagem pronta a partir dos serviços
 - [x] Animação do título
-- [x] Otimizar o peso das imagens e dos vídeos
-- [ ] Testes em diferentes navegadores e dispositivos
+- [x] Otimizar o peso das imagens e dos vídeos (os vídeos ainda somam cerca de 22 MB; veja [Problemas conhecidos](#problemas-conhecidos))
+- [x] Revisão final conforme os critérios da disciplina (cadastro com cinco campos, admin, Local Storage, pesquisa e currículos)
+- [x] Testes em diferentes navegadores e dispositivos
 
 ## Problemas conhecidos
 
@@ -253,6 +284,7 @@ Ou use a extensão **Live Server** do VS Code.
 - O login é demonstrativo: nenhum dado é conferido.
 - O formulário de contato valida os campos, mas não envia e-mail, porque não há backend.
 - Telefone e endereço da empresa são fictícios.
+- Os três vídeos do carrossel somam cerca de 22 MB, o que pode deixar o primeiro carregamento lento em conexões fracas.
 - Os vídeos não têm controles nativos; a reprodução depende do script e das regras de autoplay do navegador.
 - `img2.jpg` é de domínio público: [Chemical Genomics Robot](https://commons.wikimedia.org/wiki/File:Chemical_Genomics_Robot.jpg), de Maggie Bartlett (National Human Genome Research Institute). Origem e licença das demais imagens, vídeos e logos devem ser confirmadas antes de qualquer uso fora do contexto acadêmico.
 
