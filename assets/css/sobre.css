@@ -1,422 +1,300 @@
-#sobre {
-  padding: 75px 6%;
+#sobre > div {
+  border: 1px solid rgba(0, 194, 168, .45);
+  border-radius: 16px;
+  box-shadow: 0 0 14px rgba(0, 194, 168, .12);
 }
 
-#sobre .container {
-  max-width: 1180px;
-  margin: 0 auto;
-}
-
-.sobre-cabecalho,
-.sobre-empresa,
-.nossa-missao {
-  padding: 32px 36px;
-  border: 1px solid rgba(0, 194, 168, .35);
-  border-left: 3px solid var(--verde);
-  border-radius: 18px;
-  background: linear-gradient(120deg, rgba(0, 194, 168, .09), rgba(4, 20, 28, .45));
-}
-
-.sobre-cabecalho h2,
-.sobre-empresa h2,
-.nossa-missao h2 {
-  font-family: "Space Grotesk", sans-serif;
-  color: var(--texto);
-  font-size: clamp(24px, 3vw, 34px);
-  line-height: 1.2;
-  margin: 0 0 14px;
-}
-
-.sobre-cabecalho h2,
-.sobre-empresa h2,
-.nossa-missao h2 {
+#sobre h2 {
   color: var(--verde-claro);
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
 }
 
-.sobre-cabecalho p,
-.sobre-empresa p,
-.nossa-missao p {
+#sobre p,
+#sobre li {
   color: var(--texto-suave);
-  font-size: 16px;
+  font-family: "Inter", sans-serif;
   line-height: 1.7;
-  margin: 0;
 }
 
-.sobre-cabecalho strong {
-  color: var(--texto);
+#sobre li {
+  font-size: 15px;
 }
 
-.sobre-empresa,
-.nossa-missao {
+#sobre {
   display: grid;
-  grid-template-columns: minmax(190px, .7fr) minmax(0, 1.3fr);
-  gap: 36px;
-  align-items: start;
-  margin-top: 20px;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 75px max(6%, calc((100% - 1180px) / 2));
 }
 
-.sobre-empresa h2,
-.nossa-missao h2 {
+#sobre > div {
+  display: block;
   margin: 0;
-  font-size: clamp(22px, 2.5vw, 30px);
+  padding: 32px;
+  background: rgba(4, 20, 28, .65);
 }
 
-.sobre-empresa p,
-.nossa-missao p {
-  max-width: 760px;
+#sobre > div:first-of-type {
+  grid-column: 1 / -1;
+  padding: 20px 24px 36px;
+  text-align: center;
+  border: 0;
+  box-shadow: none;
+  background: none;
 }
 
-#sobre .container > br {
-  display: none;
+#sobre > div:last-of-type {
+  grid-column: 1 / -1;
+}
+
+#sobre h2 {
+  margin: 0 0 16px;
+  font-size: 26px;
+}
+
+#sobre > div:first-of-type h2 {
+  font-size: clamp(32px, 4vw, 44px);
+}
+
+#sobre p {
+  margin: 0;
+  font-size: 16px;
+}
+
+#sobre > div:first-of-type p {
+  max-width: 720px;
+  margin: 0 auto;
+  font-size: 18px;
+}
+
+#sobre .lista-diferenciais {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#sobre .lista-diferenciais li {
+  margin: 0;
+  padding: 16px 18px;
+  border-left: 3px solid var(--verde-claro);
+  border-radius: 8px;
+  background: rgba(0, 194, 168, .08);
 }
 
 @media (max-width: 800px) {
   #sobre {
-    padding-top: 55px;
-    padding-bottom: 55px;
+      grid-template-columns: 1fr;
+      padding-top: 55px;
+      padding-bottom: 55px;
   }
 
-  .sobre-cabecalho {
-    padding: 26px 24px;
+  #sobre > div {
+      padding: 24px 20px;
   }
 
-  .sobre-empresa,
-  .nossa-missao {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 26px 24px;
+  #sobre .lista-diferenciais {
+      grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 480px) {
-  #sobre {
-    padding-right: 6%;
-    padding-left: 6%;
-  }
-
-  .sobre-cabecalho {
-    padding: 22px 18px;
-  }
-
-  .sobre-empresa,
-  .nossa-missao {
-    padding: 22px 18px;
-  }
-
-  .sobre-cabecalho p,
-  .sobre-empresa p,
-  .nossa-missao p {
-    font-size: 15px;
-  }
-}
-
-/* ==========================================================================
-   ESTILOS DE ESTRUTURA E SEÇÕES
-   ========================================================================== */
-
-.container {
-    padding: 75px 6%;
-}
-
-/* Espaçamento lateral das seções */
-.sobre-proposta,
-.sobre-empresa,
-.sobre-missao,
-.nossa-missao,
 .contato-cabecalho,
 .contato-empresa {
-    padding-left: clamp(20px, 4%, 60px);
-    padding-right: clamp(20px, 4%, 60px);
+  padding-left: clamp(20px, 4%, 60px);
+  padding-right: clamp(20px, 4%, 60px);
 }
 
-/* Títulos das seções */
-
-.sobre-proposta h2,
-.sobre-empresa h2,
-.sobre-missao h2,
-.nossa-missao h2,
 .contato-empresa h2,
 .contato-cabecalho h2 {
-    font: 700 clamp(28px, 4vw, 24px) "Space Grotesk", sans-serif;
-    color: var(--verde-claro);
-    margin-top: 10px;
+  font: 700 clamp(28px, 4vw, 24px) "Space Grotesk", sans-serif;
+  color: var(--verde-claro);
+  margin-top: 10px;
 }
 
-/* Textos das seções */
-
-.sobre-proposta p,
-.sobre-empresa p,
-.sobre-missao p,
-.nossa-missao p,
 .contato-cabecalho p {
-    color: var(--texto-suave);
-    font-family: "Inter", sans-serif;
-    font-size: clamp(15px, 1.5vw, 14px);
-    font-weight: 400;
-    line-height: 1.7;
-    margin-top: 14px;
+  color: var(--texto-suave);
+  font-family: "Inter", sans-serif;
+  font-size: clamp(15px, 1.5vw, 14px);
+  font-weight: 400;
+  line-height: 1.7;
+  margin-top: 14px;
 }
-
-/* Lista de diferenciais: fica ao lado do título, um item por linha */
-
-.lista-diferenciais {
-    margin-top: 14px;
-    padding-left: 18px;
-}
-
-.lista-diferenciais li {
-    color: var(--texto-suave);
-    font-size: 15px;
-    line-height: 1.7;
-    margin-bottom: 10px;
-}
-
-.lista-diferenciais li:last-child {
-    margin-bottom: 0;
-}
-
-.lista-diferenciais li::marker {
-    color: var(--verde-claro);
-}
-
-/* ==========================================================================
-   LAYOUT PRINCIPAL DE CONTATO: GRID RESPONSIVO
-   ========================================================================== */
 
 .contato-empresa {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 40px;
-    margin-top: 30px;
-    width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 40px;
+  margin-top: 30px;
+  width: 100%;
 }
 
-/* ==========================================================================
-   BLOCO DE INFORMAÇÕES INSTITUCIONAIS
-   ========================================================================== */
-
 .contato-informacoes {
-    background-color: rgba(4, 31, 42, 0.6);
-    padding: 30px;
-    border-radius: 18px;
-    border: 1px solid rgba(0, 194, 168, 0.4);
+  background-color: rgba(4, 31, 42, 0.6);
+  padding: 30px;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 194, 168, 0.4);
 }
 
 .contato-informacoes h2 {
-    font: 700 clamp(20px, 3vw, 26px) "Space Grotesk", sans-serif;
-    color: var(--verde-claro);
-    margin-bottom: 20px;
+  font: 700 clamp(20px, 3vw, 26px) "Space Grotesk", sans-serif;
+  color: var(--verde-claro);
+  margin-bottom: 20px;
 }
 
 .contato-informacoes p {
-    color: var(--texto-suave);
-    font-family: "Inter", sans-serif;
-    font-size: clamp(14px, 1.3vw, 16px);
-    font-weight: 400;
-    line-height: 1.6;
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  color: var(--texto-suave);
+  font-family: "Inter", sans-serif;
+  font-size: clamp(14px, 1.3vw, 16px);
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .contato-informacoes p i {
-    color: var(--verde-claro);
-    font-size: 1.1rem;
-    width: 20px;
-    text-align: center;
+  color: var(--verde-claro);
+  font-size: 1.1rem;
+  width: 20px;
+  text-align: center;
 }
 
 .contato-informacoes p strong {
-    color: var(--texto);
-    font-weight: 600;
-    margin-right: 4px;
+  color: var(--texto);
+  font-weight: 600;
+  margin-right: 4px;
 }
 
-/* ==========================================================================
-   ESTRUTURA GERAL DO FORMULÁRIO
-   ========================================================================== */
-
 .contato-formulario {
-    width: 100%;
+  width: 100%;
 }
 
 .formulario-contato {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
 }
 
 .campo-grupo {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
 }
 
 .campo-grupo label {
-    color: var(--texto);
-    font-family: "Inter", sans-serif;
-    font-size: clamp(14px, 1.3vw, 16px);
-    font-weight: 600;
+  color: var(--texto);
+  font-family: "Inter", sans-serif;
+  font-size: clamp(14px, 1.3vw, 16px);
+  font-weight: 600;
 }
-
-/* ==========================================================================
-   PADRONIZAÇÃO E RESPONSIVIDADE DOS CAMPOS DE ESCRITA
-   ========================================================================== */
 
 .campo-grupo input[type="text"],
 .campo-grupo input[type="email"],
 .campo-grupo textarea {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    padding: 14px 16px;
-    background-color: var(--fundo-escuro);
-    border: 1px solid rgba(0, 194, 168, 0.3);
-    border-radius: 8px;
-    color: var(--texto);
-    font-family: "Inter", sans-serif;
-    font-size: clamp(14px, 1.3vw, 16px);
-    font-weight: 400;
-    line-height: 1.5;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  background-color: var(--fundo-escuro);
+  border: 1px solid rgba(0, 194, 168, 0.3);
+  border-radius: 8px;
+  color: var(--texto);
+  font-family: "Inter", sans-serif;
+  font-size: clamp(14px, 1.3vw, 16px);
+  font-weight: 400;
+  line-height: 1.5;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
-
-/* Campo de Texto Multilinha (Textarea) */
 
 .campo-grupo textarea {
-    min-height: 130px;
-    resize: vertical;
+  min-height: 130px;
+  resize: vertical;
 }
-
-/* ==========================================================================
-   ESTADO DE FOCO PADRONIZADO
-   ========================================================================== */
 
 .campo-grupo input:focus,
 .campo-grupo textarea:focus {
-    outline: none;
-    border-color: var(--verde-claro);
-    box-shadow: 0 0 12px rgba(0, 194, 168, 0.3);
+  outline: none;
+  border-color: var(--verde-claro);
+  box-shadow: 0 0 12px rgba(0, 194, 168, 0.3);
 }
-
-/* ==========================================================================
-   PLACEHOLDER PADRONIZADO
-   ========================================================================== */
 
 .campo-grupo input::placeholder,
 .campo-grupo textarea::placeholder {
-    color: var(--texto-suave);
-    opacity: 0.5;
-    font-family: "Inter", sans-serif;
-    font-size: 14px;
+  color: var(--texto-suave);
+  opacity: 0.5;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
 }
-
-/* ==========================================================================
-   MENSAGENS DE ERRO DE VALIDAÇÃO
-   ========================================================================== */
 
 .erro,
 .mensagem-erro {
-    color: #ff6b6b;
-    font-family: "Inter", sans-serif;
-    font-size: 0.85rem;
-    font-weight: 400;
-    min-height: 18px;
-    display: block;
+  color: #ff6b6b;
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+  min-height: 18px;
+  display: block;
 }
 
-/* ==========================================================================
-   BOTÃO ENVIAR
-   ========================================================================== */
-
 .botao-enviar {
-    font-family: "Inter", sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--verde);
-    color: var(--fundo-escuro);
-    min-height: 52px;
-    border: 0;
-    border-radius: 26px;
-    cursor: pointer;
-    transition: background-color 0.2s;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--verde);
+  color: var(--fundo-escuro);
+  min-height: 52px;
+  border: 0;
+  border-radius: 26px;
+  cursor: pointer;
+  transition: background-color 0.2s;
 }
 
 .botao-enviar:hover {
-    background-color: var(--verde-claro);
+  background-color: var(--verde-claro);
 }
-
-/* Resultado do envio do formulário */
 
 .feedback-form {
-    min-height: 24px;
-    color: var(--verde-claro);
-    font-weight: 600;
-    line-height: 1.6;
+  min-height: 24px;
+  color: var(--verde-claro);
+  font-weight: 600;
+  line-height: 1.6;
 }
 
-
-/* ==========================================================================
-   CARDS DAS SEÇÕES: EFEITO DE BORDA E SOMBRA VERDE
-   ========================================================================== */
-
-.sobre-proposta,
-.sobre-empresa,
-.sobre-missao,
-.nossa-missao,
-.sobre-diferenciais,
 .contato-cabecalho {
-    padding: 28px 32px;
-    margin-bottom: 30px;
-
-    background-color: rgba(4, 20, 28, 0.65);
-
-    border: 1px solid rgba(0, 194, 168, 0.45);
-    border-radius: 16px;
-
-    box-shadow: 0 0 14px rgba(0, 194, 168, 0.12);
-
-    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  padding: 28px 32px;
+  margin-bottom: 30px;
+  background-color: rgba(4, 20, 28, 0.65);
+  border: 1px solid rgba(0, 194, 168, 0.45);
+  border-radius: 16px;
+  box-shadow: 0 0 14px rgba(0, 194, 168, 0.12);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-/* Efeito ao passar o mouse */
-
-.sobre-proposta:hover,
-.sobre-empresa:hover,
-.sobre-missao:hover,
-.nossa-missao:hover,
-.sobre-diferenciais:hover,
 .contato-cabecalho:hover,
 .contato-informacoes:hover {
-    border-color: var(--verde-claro);
-    box-shadow: 0 0 20px rgba(0, 194, 168, 0.22);
+  border-color: var(--verde-claro);
+  box-shadow: 0 0 20px rgba(0, 194, 168, 0.22);
 }
 
-/* ==========================================================================
-   RESPONSIVIDADE DOS CARDS
-   ========================================================================== */
-
 @media (max-width: 850px) {
-    .contato-empresa {
-        grid-template-columns: 1fr;
-        gap: 0;
-        padding-bottom: 40px;
-    }
+  .contato-empresa {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding-bottom: 40px;
+  }
 
-    .sobre-proposta,
-    .sobre-empresa,
-    .sobre-missao,
-    .nossa-missao,
-    .sobre-diferenciais,
-    .contato-cabecalho,
-    .contato-informacoes {
-        padding: 22px 20px;
-        margin-bottom: 24px;
-    }
+  .contato-cabecalho,
+  .contato-informacoes {
+      padding: 22px 20px;
+      margin-bottom: 24px;
+  }
 }
